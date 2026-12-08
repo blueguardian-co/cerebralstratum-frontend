@@ -8,7 +8,7 @@
     "start": "vite"
   },
   "dependencies": {
-    "eventsource": "^5.1.5",
+    "eventsource": "^5.1.7",
     "keycloak-js": "^26.2.5",
     "mapbox-gl": "^3.36.0",
     "react": "^19.3.1",
