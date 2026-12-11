@@ -46,7 +46,11 @@ kotlin {
 
 android {
     namespace = "co.blueguardian.cerebralstratum.frontend"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "co.blueguardian.cerebralstratum.frontend"
