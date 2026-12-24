@@ -162,6 +162,17 @@ spec:
         env:
           - name: TMPDIR
             value: /var/lib/containers
+      # CSPROD-363: the image build peaks at 3.9Gi (build-and-push, CSPROD-325).
+      # The build namespace's LimitRange only requests 128Mi per container, so
+      # without this the scheduler counts almost nothing for a pod that uses
+      # gigabytes. Task-level computeResources (a Tekton beta field) set what
+      # the scheduler reserves for the task's steps, and no step may use more
+      # than the limit. The limit matches the LimitRange's 6Gi default.
+      computeResources:
+        requests:
+          memory: 3Gi
+        limits:
+          memory: 6Gi
   workspaces:
     - name: source
       volumeClaimTemplate:
